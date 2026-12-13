@@ -1,4 +1,5 @@
 """API local de comprobación del entorno; no ejecuta operaciones."""
+from app.news.routes import router as news_router
 from app.market_data.scanner_routes import router as scanner_router
 from fastapi.responses import RedirectResponse
 from fastapi import FastAPI
@@ -32,3 +33,4 @@ app.include_router(market_router)
 def root():
     return RedirectResponse(url="/docs")
 app.include_router(scanner_router)
+app.include_router(news_router)
