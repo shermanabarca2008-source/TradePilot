@@ -1,4 +1,5 @@
 """API local de comprobación del entorno; no ejecuta operaciones."""
+from fastapi.responses import RedirectResponse
 from fastapi import FastAPI
 from . import config
 from app.market_data.routes import router as market_router
@@ -26,3 +27,6 @@ def get_config() -> dict:
         "market_data_connected": False,
     }
 app.include_router(market_router)
+@app.get("/", include_in_schema=False)
+def root():
+    return RedirectResponse(url="/docs")
