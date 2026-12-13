@@ -1,6 +1,7 @@
 """API local de comprobación del entorno; no ejecuta operaciones."""
 from fastapi import FastAPI
 from . import config
+from app.market_data.routes import router as market_router
 
 app = FastAPI(title="TradePilot", version=config.APP_VERSION)
 
@@ -24,3 +25,4 @@ def get_config() -> dict:
         "live_trading_enabled": False,
         "market_data_connected": False,
     }
+app.include_router(market_router)
