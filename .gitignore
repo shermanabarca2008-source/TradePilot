@@ -1,0 +1,42 @@
+# Entornos y credenciales
+.venv/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*service-account*.json
+*firebase-adminsdk*.json
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+# Datos locales y logs
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.log
+# Editores y Flutter
+.idea/
+.vscode/
+.dart_tool/
+.flutter-plugins-dependencies
+build/
+local.properties
+*.jks
+*.keystore
+key.properties
+# Gradle y Android
+.gradle/
+.kotlin/
+.flutter-plugins
+
+# Python
+*.egg-info/
+.ruff_cache/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
