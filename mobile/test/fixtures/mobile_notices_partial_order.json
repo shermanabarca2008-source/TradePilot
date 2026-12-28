@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "mode": "paper",
+  "mobile_read_only": true,
+  "provider_network_used": false,
+  "order_execution_enabled": false,
+  "live_trading_enabled": false,
+  "push_notification_sent": false,
+  "delivery_guaranteed": false,
+  "scope": "latest_local_states_not_event_stream",
+  "generated_at_utc": "2026-12-28T15:00:10+00:00",
+  "account_binding_consistent": true,
+  "paused": false,
+  "count": 2,
+  "items": [
+    {
+      "key": "79563e07de6cdbb82f012ef6c75e338e927ee04a4ebd5a282e9f0bb1a9743765",
+      "kind": "order",
+      "subject_id": 1,
+      "symbol": "AAPL",
+      "state": "PARTIAL_OPEN",
+      "direction": "buy",
+      "title": "Orden parcialmente ejecutada, aún abierta",
+      "message": "AAPL · Compra Paper. Estado del diario; no es autorización.",
+      "observed_at_utc": "2026-12-28T15:00:10+00:00",
+      "expires_at_utc": null,
+      "notify_eligible": true,
+      "authorization": false
+    },
+    {
+      "key": "81c511882b1f37db12c76357d2e3031024235aece7b666f039167ef807db9c20",
+      "kind": "proposal",
+      "subject_id": 1,
+      "symbol": "AAPL",
+      "state": "ACKNOWLEDGED",
+      "direction": "ENTRY_REVIEW",
+      "title": "Propuesta revisada",
+      "message": "AAPL · Entrada experimental. No es una orden.",
+      "observed_at_utc": "2026-12-28T15:00:00+00:00",
+      "expires_at_utc": "2026-12-28T15:05:00+00:00",
+      "notify_eligible": false,
+      "authorization": false
+    }
+  ],
+  "has_more_proposals": false,
+  "has_more_orders": false
+}
