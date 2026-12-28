@@ -69,9 +69,10 @@ const _limitations = {
 };
 
 class TradePilotDashboardApp extends StatelessWidget {
-  const TradePilotDashboardApp({super.key, required this.load});
+  const TradePilotDashboardApp({super.key, required this.load, this.noticesAction});
 
   final Future<DashboardSnapshot> Function() load;
+  final Widget? noticesAction;
 
   @override
   Widget build(BuildContext context) {
@@ -98,14 +99,15 @@ class TradePilotDashboardApp extends StatelessWidget {
           labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
         ),
       ),
-      home: _DashboardScreen(load: load),
+      home: _DashboardScreen(load: load, noticesAction: noticesAction),
     );
   }
 }
 
 class _DashboardScreen extends StatefulWidget {
-  const _DashboardScreen({required this.load});
+  const _DashboardScreen({required this.load, this.noticesAction});
   final Future<DashboardSnapshot> Function() load;
+  final Widget? noticesAction;
 
   @override
   State<_DashboardScreen> createState() => _DashboardScreenState();
@@ -158,6 +160,7 @@ class _DashboardScreenState extends State<_DashboardScreen> {
           ],
         ),
         actions: [
+          if (widget.noticesAction != null) widget.noticesAction!,
           IconButton(
             tooltip: 'Actualizar informe',
             onPressed: _loading ? null : _reload,
