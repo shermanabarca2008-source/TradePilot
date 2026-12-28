@@ -1,4 +1,5 @@
 """API local de comprobación del entorno; no ejecuta operaciones."""
+from app.paper_performance.routes import router as performance_router
 from app.paper_tracking.routes import router as tracking_router
 from app.paper_preflight.routes import router as preflight_router
 from app.paper_proposals.routes import router as proposals_router
@@ -90,3 +91,4 @@ app.include_router(shadow_router)
 app.include_router(proposals_router)
 app.include_router(preflight_router)
 app.include_router(tracking_router)
+app.include_router(performance_router)
