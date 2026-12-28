@@ -1,4 +1,5 @@
 """API local de comprobación del entorno; no ejecuta operaciones."""
+from app.backtest.routes import router as backtest_router
 from app.risk.routes import router as risk_router
 from app.strategies.routes import router as strategy_router
 from app.indicators.routes import router as indicators_router
@@ -80,3 +81,4 @@ app.include_router(paper_router)
 app.include_router(indicators_router)
 app.include_router(strategy_router)
 app.include_router(risk_router)
+app.include_router(backtest_router)
