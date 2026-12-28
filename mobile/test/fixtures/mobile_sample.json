@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "mode": "paper",
+  "mobile_read_only": true,
+  "order_execution_enabled": false,
+  "live_trading_enabled": false,
+  "provider_network_used": false,
+  "profitability_validated": false,
+  "push_notification_sent": false,
+  "generated_at_utc": "2026-12-28T21:00:00+00:00",
+  "account_binding_consistent": true,
+  "history_consistent": true,
+  "snapshot": {
+    "id": 1,
+    "captured_at_utc": "2026-12-28T21:00:00+00:00",
+    "stale": false,
+    "account": {
+      "status": "ACTIVE",
+      "currency": "USD",
+      "equity_usd": "315",
+      "cash_usd": "280",
+      "buying_power_usd": "280",
+      "equity_minus_reference_usd": "15.00",
+      "initial_reference_usd": "300"
+    }
+  },
+  "history": {
+    "status": "HISTORY_AVAILABLE",
+    "point_count": 4,
+    "missing_equity_points": 0,
+    "raw_sampled_equity_change_pct": "5.0000",
+    "raw_sampled_equity_drawdown_pct": "2.5806",
+    "points": [
+      {
+        "timestamp_utc": "2026-12-25T21:00:00+00:00",
+        "equity_usd": "300"
+      },
+      {
+        "timestamp_utc": "2026-12-26T21:00:00+00:00",
+        "equity_usd": "310"
+      },
+      {
+        "timestamp_utc": "2026-12-27T21:00:00+00:00",
+        "equity_usd": "302"
+      },
+      {
+        "timestamp_utc": "2026-12-28T21:00:00+00:00",
+        "equity_usd": "315"
+      }
+    ]
+  },
+  "local_fifo": {
+    "status": "PARTIAL_OR_INSUFFICIENT_DATA",
+    "submission_count": 1,
+    "unresolved_count": 0,
+    "sale_count": 0,
+    "fully_matched_sale_count": 0,
+    "limitations": [
+      "no_matched_closed_sales"
+    ],
+    "matched_gross_pnl_usd": null,
+    "complete_local_gross_pnl_estimate_usd": null,
+    "win_rate_fully_matched_sales_pct": null,
+    "profit_factor_fully_matched_sales": null,
+    "net_realized_pnl_usd": null,
+    "recent_sales": []
+  },
+  "proposal_page": {
+    "count": 1,
+    "has_more": false,
+    "items": [
+      {
+        "id": 1,
+        "symbol": "AAPL",
+        "category": "stock",
+        "direction": "ENTRY_REVIEW",
+        "state": "EXPIRED",
+        "bar_date": "2026-12-24",
+        "expires_at_utc": "2026-12-28T15:05:00+00:00",
+        "hypothesis": "BULLISH",
+        "reason_codes": [
+          "historical_estimate_only"
+        ]
+      }
+    ]
+  },
+  "order_page": {
+    "count": 1,
+    "has_more": false,
+    "items": [
+      {
+        "id": 1,
+        "state": "OBSERVED",
+        "blocks_new_submissions": false,
+        "attention_required": false,
+        "updated_at_utc": "2026-12-28T15:00:10+00:00",
+        "symbol": "AAPL",
+        "side": "buy",
+        "lifecycle": "COMPLETE",
+        "broker_status": "filled",
+        "requested_qty": "0.599101",
+        "filled_qty": "0.599101",
+        "progress_pct": "100.00"
+      }
+    ]
+  },
+  "risk_policy": {
+    "policy_version": "paper-risk-v1",
+    "paused": false,
+    "capital_cap_usd": "300",
+    "equity_floor_usd": "270",
+    "max_position_pct": 20,
+    "max_total_exposure_pct": 50,
+    "risk_budget_per_hypothesis_pct": 1,
+    "max_decline_vs_previous_close_pct": 2,
+    "max_positions": 3,
+    "margin_allowed": false,
+    "shorts_allowed": false,
+    "limits_calibrated": false
+  }
+}

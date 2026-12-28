@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "mode": "paper",
+  "mobile_read_only": true,
+  "order_execution_enabled": false,
+  "live_trading_enabled": false,
+  "provider_network_used": false,
+  "profitability_validated": false,
+  "push_notification_sent": false,
+  "generated_at_utc": "2026-12-28T21:00:00+00:00",
+  "account_binding_consistent": true,
+  "history_consistent": true,
+  "snapshot": {
+    "id": null,
+    "captured_at_utc": null,
+    "stale": null,
+    "account": null
+  },
+  "history": null,
+  "local_fifo": {
+    "status": "PARTIAL_OR_INSUFFICIENT_DATA",
+    "submission_count": 0,
+    "unresolved_count": 0,
+    "sale_count": 0,
+    "fully_matched_sale_count": 0,
+    "limitations": [
+      "no_matched_closed_sales"
+    ],
+    "matched_gross_pnl_usd": null,
+    "complete_local_gross_pnl_estimate_usd": null,
+    "win_rate_fully_matched_sales_pct": null,
+    "profit_factor_fully_matched_sales": null,
+    "net_realized_pnl_usd": null,
+    "recent_sales": []
+  },
+  "proposal_page": {
+    "count": 0,
+    "has_more": false,
+    "items": []
+  },
+  "order_page": {
+    "count": 0,
+    "has_more": false,
+    "items": []
+  },
+  "risk_policy": {
+    "policy_version": "paper-risk-v1",
+    "paused": false,
+    "capital_cap_usd": "300",
+    "equity_floor_usd": "270",
+    "max_position_pct": 20,
+    "max_total_exposure_pct": 50,
+    "risk_budget_per_hypothesis_pct": 1,
+    "max_decline_vs_previous_close_pct": 2,
+    "max_positions": 3,
+    "margin_allowed": false,
+    "shorts_allowed": false,
+    "limits_calibrated": false
+  }
+}
