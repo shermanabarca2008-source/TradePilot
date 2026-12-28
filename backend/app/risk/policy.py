@@ -46,10 +46,13 @@ def fmt(value):
     return format(value, 'f')
 
 
+MOBILE_PAUSE_GATE_VERSION=1
+
 def pause():
-    """Una configuración no reconocida también activa la pausa."""
+    """Env o pausa persistente; almacenamiento ausente/inválido bloquea."""
+    from app.mobile_settings.store import persisted_pause
     value = os.getenv('TRADEPILOT_RISK_PAUSED', 'false').strip().lower()
-    return value != 'false'
+    return value != 'false' or persisted_pause()
 
 
 def flags():

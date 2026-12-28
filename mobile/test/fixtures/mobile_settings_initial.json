@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "mode": "paper",
+  "settings_only": true,
+  "provider_network_used": false,
+  "order_execution_enabled": false,
+  "automation_enabled": false,
+  "live_trading_enabled": false,
+  "preferences_applied_to_strategy": false,
+  "active_execution_workflow": "manual_cli_only",
+  "effective_risk_cap_usd": "300",
+  "environment_paused": false,
+  "effective_paused": true,
+  "settings": {
+    "revision": 1,
+    "planned_mode": "manual_confirmation",
+    "planned_capital_usd": 300,
+    "planned_cancel_seconds": 60,
+    "persistent_paused": true,
+    "updated_at_utc": "2026-12-28T23:05:55+00:00"
+  }
+}

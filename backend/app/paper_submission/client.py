@@ -9,6 +9,12 @@ from app.paper_proposals.model import ASSETS
 from app.risk.policy import (number, up, CAPITAL_CAP, EXPOSURE_FRACTION,
                              POSITION_FRACTION, DAILY_LOSS_FRACTION,EQUITY_FLOOR)
 from app.paper_preflight.checks import FEE
+from app.risk.policy import pause
+
+MOBILE_PAUSE_GATE_VERSION=1
+
+class BeforeSendPaused(SubmissionError):
+    """El adaptador aún no intentó ninguna solicitud al bróker."""
 
 PAPER_URL='https://paper-api.alpaca.markets/v2'
 
@@ -76,6 +82,8 @@ class PaperSubmissionClient(PaperReadClient):
         if not enabled():
             raise SubmissionError('paper_submission_disabled')
         validate_payload(order)
+        if pause():
+            raise BeforeSendPaused('mobile_pause_before_post')
         try:
             res=httpx.post(PAPER_URL+'/orders',json=order,
                 headers={'APCA-API-KEY-ID':self._key,'APCA-API-SECRET-KEY':self._secret,
