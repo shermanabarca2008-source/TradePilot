@@ -6,11 +6,13 @@ from app.risk.engine import utc
 from app.paper_preflight import routes as preflight
 from app.paper_preflight.client import ReadError
 from app.paper_proposals.model import ProposalError
-from app.paper_submission.client import (PaperSubmissionClient, enabled, fingerprint,
+from app.paper_submission.client import (PaperSubmissionClient, BeforeSendPaused, enabled, fingerprint,
                                           validate_account, validate_sell_position)
 from app.paper_submission.model import (SubmissionError, make_draft, revalidate,
                                         observe, require, envelope, MIN_SEND_SECONDS)
 from app.paper_submission.store import SubmissionStore
+
+MOBILE_PAUSE_GATE_VERSION=1
 
 def now():
     return datetime.now(timezone.utc)
@@ -104,6 +106,9 @@ class SubmissionService:
         try:
             raw=client.submit_once(draft['order'])
             observation=observe(raw,draft['order'])
+        except BeforeSendPaused:
+            row=self.store.finish(ident,'ABORTED_BEFORE_SEND','mobile_pause_before_post')
+            return envelope(status=row['state'],submission=row,request_attempted=False)
         except (SubmissionError,ReadError) as exc:
             row=self.store.finish(ident,'UNKNOWN',exc.reason)
             return envelope(status=row['state'],submission=row,request_attempted=True,
