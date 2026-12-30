@@ -1,0 +1,26 @@
+[Unit]
+Description=TradePilot Paper remote
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=tradepilot
+Group=tradepilot
+WorkingDirectory=/home/tradepilot/TradePilot/backend
+Environment=TRADEPILOT_PAPER_SUBMISSION_ENABLED=false
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStartPre=/home/tradepilot/TradePilot/.venv/bin/python -m scripts.remote_admin check
+ExecStart=/home/tradepilot/TradePilot/.venv/bin/python -m uvicorn app.remote_gateway.server:app --host 127.0.0.1 --port 8001 --no-proxy-headers --no-access-log
+Restart=on-failure
+RestartSec=60
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/home/tradepilot/TradePilot/backend/data
+
+[Install]
+WantedBy=multi-user.target
